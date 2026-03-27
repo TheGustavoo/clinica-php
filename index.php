@@ -1,25 +1,27 @@
 <?php
 
-use Luizlins\Projeto01\Modulos\Medico;
-use Luizlins\Projeto01\Modulos\Paciente;
-use Luizlins\Projeto01\Modulos\Consulta;
-use Luizlins\Projeto01\Configuracoes\Telefone;
+use Luizlins\Projeto01\Dominio\Modulos\Medico;
+use Luizlins\Projeto01\Dominio\Modulos\Paciente;
+use Luizlins\Projeto01\Dominio\Modulos\Consulta;
+use Luizlins\Projeto01\Infraestrutura\Configuracoes\Telefone;
 
 require_once "./vendor/autoload.php";
 
 $medico = new Medico(
+    null,
     "CRM/PI 24546",
     "Luiz Lins",
     "Oftomologista"
 );
 
-$telefone = new Telefone("86999920976");
+
 
 $dataNascimento = new DateTimeImmutable("1985-10-27");
 $paciente = new Paciente(
+    null,
     "006 237 863 54",
     "Maria Antonia",
-    [$telefone, $telefone, $telefone, $telefone],
+    "86999920976",
     $dataNascimento
 );
 
@@ -31,4 +33,6 @@ $consulta = new Consulta(
     400.00
 );
 
-var_dump($consulta);
+
+#Esta chamando a função criada para facilitar a leitura ao executar o index.php
+echo $consulta->resumoDaConsulta();
